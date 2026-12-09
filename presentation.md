@@ -36,3 +36,17 @@ The generator links resolution time and survey scores by design
 - **Check survey coverage.** With operational data, compare respondents and nonrespondents before interpreting scores.
 
 Source  ·  analyze.py  ·  results/csat_relationship.csv  ·  synthetic demonstration data.
+
+---
+
+## The simulated backlog grew over three complete months
+
+| Month | Created | Resolved | Open at month-end |
+| --- | ---: | ---: | ---: |
+| January | 120 | 101 | 19 |
+| February | 117 | 100 | 36 |
+| March | 123 | 108 | 51 |
+
+Created and resolved counts use their respective event dates. In this sample, billable time accounts for 88.0% of logged minutes and measures the mix of work. Compare satisfaction-band averages alongside response counts.
+
+Source · results/monthly_flow.csv, results/billable_effort.csv and results/csat_by_resolution.csv · synthetic demonstration data.
