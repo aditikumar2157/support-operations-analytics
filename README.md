@@ -2,7 +2,7 @@
 
 A ticket operations case study by Aditi Kumar with a separate Python and pandas companion. The case study revisits the original exercise’s charts on ticket flow, workload, reopens, and customer satisfaction. The runnable companion uses a fully synthetic support desk.
 
-**Original ticket exercise** · [Full chart-led presentation](https://aditikumar2157.github.io/support-operations-analytics/case-study.html) · [Source audit and reported results](source_audit.md)
+**Original ticket exercise** · [Full chart-led presentation](case-study.html) · [Source audit and reported results](source_audit.md)
 
 ## Reproducible Python companion
 
@@ -23,7 +23,7 @@ Resolution hours and satisfaction had a Pearson correlation of −0.72 across 24
 
 The notebook revisits the monthly ticket flow, effort mix, and satisfaction sections of the original BI exercise. Over the three complete months in the demo, open tickets increased from 19 at the end of January to 51 at the end of March. The April snapshot is a partial month.
 
-The original slide deck reports conflicting open-ticket totals and does not show enough source detail to reconcile them. The published outputs are independently generated synthetic examples.
+The recovered original notebook reports 16 open tickets and 199 logged hours for its five highest-effort tickets. These saved outputs supersede conflicting figures in the original slides. The original source CSVs are unavailable. The reproducible outputs below come from the separate synthetic companion.
 
 ## Run the analysis
 
@@ -44,4 +44,4 @@ The generator uses seed 42 and a fixed April 1, 2025 snapshot. The script checks
 - **Effort** sums logged minutes, with zero minutes where no entries exist.
 - **CSAT** means customer satisfaction score. The mean uses answered surveys and the correlation uses resolved tickets with both measures.
 
-[Python workflow](analyze.py) · [Result tables](results/) · [Full presentation](https://aditikumar2157.github.io/support-operations-analytics/case-study.html)
+[Python workflow](analyze.py) · [Result tables](results/) · [Full presentation](case-study.html)
