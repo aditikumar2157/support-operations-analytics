@@ -2,7 +2,7 @@
 
 A ticket operations case study by Aditi Kumar with a separate Python and pandas companion. The case study revisits the original exercise’s charts on ticket flow, workload, reopens, and customer satisfaction. The runnable companion uses a fully synthetic support desk.
 
-**Original ticket exercise** · [Full chart-led presentation](case-study.html) · [Source audit and reported results](source_audit.md)
+**Original ticket exercise** · [Full chart-led presentation](https://aditikumar2157.github.io/support-operations-analytics/case-study.html) · [Source audit and reported results](source_audit.md)
 
 ## Reproducible Python companion
 
@@ -44,4 +44,4 @@ The generator uses seed 42 and a fixed April 1, 2025 snapshot. The script checks
 - **Effort** sums logged minutes, with zero minutes where no entries exist.
 - **CSAT** means customer satisfaction score. The mean uses answered surveys and the correlation uses resolved tickets with both measures.
 
-[Python workflow](analyze.py) · [Result tables](results/) · [Full presentation](case-study.html)
+[Python workflow](analyze.py) · [Result tables](results/) · [Full presentation](https://aditikumar2157.github.io/support-operations-analytics/case-study.html)
