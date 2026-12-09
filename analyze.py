@@ -34,7 +34,7 @@ def generate():
         tickets.append((ticket_id, agent_id, project, priority, opened, resolved, reopened, score))
         for _ in range(rng.randint(0, 4)):
             entries.append((len(entries) + 1, ticket_id, rng.randint(10, 85)))
-    # Assign billable status with a separate seed to preserve the original ticket sample.
+    # Keep the billable draws separate so changing billing does not change the tickets.
     billing = random.Random(SEED + 1)
     annotated_entries = [(*entry, billing.random() < 0.85) for entry in entries]
     return (
@@ -52,29 +52,32 @@ def analyze(agents, tickets, entries):
         raise ValueError("Each input table must have a unique primary key")
     if not entries.ticket_id.isin(tickets.ticket_id).all() or (entries.minutes <= 0).any():
         raise ValueError("Time entries require valid tickets and positive effort")
+    # A ticket can have more than one time entry. Sum minutes before joining.
     effort = entries.groupby("ticket_id", as_index=False).minutes.sum()
     detail = tickets.merge(agents, on="agent_id", how="left", validate="many_to_one")
     detail = detail.merge(effort, on="ticket_id", how="left", validate="one_to_one")
     detail["minutes"] = detail.minutes.fillna(0).astype(int)
-    if detail.team.isna().any() or len(detail) != len(tickets) or detail.minutes.sum() != entries.minutes.sum():
-        raise ValueError("Ticket or effort totals failed to reconcile")
+    if detail.team.isna().any():
+        raise ValueError("Every ticket must have a matching agent")
+    if len(detail) != len(tickets) or detail.minutes.sum() != entries.minutes.sum():
+        raise ValueError("The join changed the ticket count or total minutes")
 
     closed = detail.resolved.notna()
-    reopened = detail.reopened
     if (detail.opened > AS_OF).any() or (detail.resolved > AS_OF).any():
         raise ValueError("Ticket timestamps exceed the snapshot date")
-    if (detail.resolved < detail.opened).any() or ((reopened | detail.csat.notna()) & ~closed).any():
+    if (detail.resolved < detail.opened).any() or ((detail.reopened | detail.csat.notna()) & ~closed).any():
         raise ValueError("Inconsistent resolution, reopen or survey status")
 
     detail["closed"] = closed
     detail["resolution_hours"] = (detail.resolved - detail.opened).dt.total_seconds() / 3600
     detail["open_age_days"] = (AS_OF - detail.opened).dt.days.where(~closed)
     summaries = {}
-    for name, group_cols in {
+    groups = {
         "by_team": ["team"],
         "by_project_priority": ["project", "priority"],
         "by_agent": ["team", "agent_id"],
-    }.items():
+    }
+    for name, group_cols in groups.items():
         summary = detail.groupby(group_cols).agg(
             tickets=("ticket_id", "size"),
             resolved=("closed", "sum"),
@@ -114,6 +117,7 @@ def analyze(agents, tickets, entries):
         raise ValueError("Monthly flow does not reconcile to the snapshot backlog")
     summaries["monthly_flow"] = flow.rename_axis("month").reset_index()
 
+    # Billable share is based on minutes, not on the number of entries.
     logged = entries.merge(detail[["ticket_id", "team"]], on="ticket_id", validate="many_to_one")
     logged["billable_minutes"] = logged.minutes.where(logged.billable, 0)
     billing = logged.groupby("team", as_index=False)[["minutes", "billable_minutes"]].sum()
