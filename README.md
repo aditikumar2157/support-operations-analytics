@@ -2,7 +2,7 @@
 
 I looked at ticket volume, logged hours, reopen rates and satisfaction for a BI exercise. I went back through the original notebook and corrected two figures from my slides. Its saved output shows **16 open tickets** and **199 logged hours across the five highest-effort tickets**.
 
-[Slides](https://aditikumar2157.github.io/support-operations-analytics/case-study.html) · [Original results and notes](source_audit.md)
+[Slides](https://aditikumar2157.github.io/support-operations-analytics/case-study.html)
 
 ## Python demo
 
@@ -17,4 +17,4 @@ python -m pip install -r requirements.txt
 python analyze.py --output results
 ```
 
-The demo measures open ticket age as of April 1, 2025 and calculates reopen rates among resolved tickets. My original exercise used all tickets as the reopen denominator. The original CSVs aren't available here, so the case study uses saved notebook results.
+The demo measures open ticket age as of April 1, 2025 and calculates reopen rates among resolved tickets. My original exercise used all tickets as the reopen denominator. The original CSVs aren't available here, so the case study uses saved notebook results. One high-effort ticket was marked resolved with a missing resolution date. The open-ticket ages reflect the date when the original notebook ran.
