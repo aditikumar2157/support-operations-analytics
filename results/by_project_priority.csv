@@ -1,0 +1,10 @@
+project,priority,tickets,resolved,reopened,median_resolution_hours,median_open_age_days,effort_hours,csat_responses,mean_csat,open,reopen_pct
+Account,High,28,23,1,85.0000,20.0000,44.7667,19,3.1053,5,4.3478
+Account,Low,24,23,6,49.0000,73.0000,49.6333,17,4.0588,1,26.0870
+Account,Normal,63,55,5,68.0000,66.0000,95.0500,46,3.3913,8,9.0909
+Billing,High,37,35,2,72.0000,5.0000,49.0500,31,2.9355,2,5.7143
+Billing,Low,21,18,1,64.0000,39.0000,36.8500,15,3.2667,3,5.5556
+Billing,Normal,63,50,9,72.0000,38.0000,87.4500,38,3.4737,13,18.0000
+Product,High,28,24,2,78.5000,3.0000,56.1333,16,3.3125,4,8.3333
+Product,Low,27,23,5,67.0000,68.5000,50.0167,17,4.0588,4,21.7391
+Product,Normal,69,58,12,64.5000,27.0000,117.6167,44,3.5455,11,20.6897
