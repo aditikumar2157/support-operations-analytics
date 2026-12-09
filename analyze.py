@@ -1,4 +1,4 @@
-"""Generate a synthetic support desk and summarize ticket performance."""
+"""Summarize ticket performance with an example support dataset."""
 import argparse
 import random
 from pathlib import Path
