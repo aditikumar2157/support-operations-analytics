@@ -1,0 +1,5 @@
+month,created,resolved,net_change,open_at_period_end,partial_month
+2025-01,120,101,19,19,False
+2025-02,117,100,17,36,False
+2025-03,123,108,15,51,False
+2025-04,0,0,0,51,True
