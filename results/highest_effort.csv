@@ -1,0 +1,11 @@
+ticket_id,team,project,priority,closed,minutes
+250,Platform,Product,Normal,False,286
+64,Platform,Billing,High,True,283
+218,Platform,Account,High,True,283
+247,Customer Support,Billing,Normal,True,276
+50,Customer Support,Product,Low,True,271
+10,Customer Support,Product,High,True,265
+189,Customer Support,Account,High,True,257
+2,Platform,Product,Normal,True,253
+28,Platform,Product,Low,False,251
+73,Platform,Product,Normal,True,239
