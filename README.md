@@ -1,20 +1,26 @@
 # Support ticket analysis
 
-I looked at ticket volume, logged hours, reopen rates and satisfaction for a BI exercise. I went back through the original notebook and corrected two figures from my slides. Its saved output shows **16 open tickets** and **199 logged hours across the five highest-effort tickets**.
+I analyzed support tickets, time entries, and employee data for a BI exercise. I wanted to know whether teams were keeping up with incoming tickets, which cases took the most work, and whether customers gave better scores when their tickets were resolved faster.
 
-[Slides](https://aditikumar2157.github.io/support-operations-analytics/case-study.html)
+[Slides](https://aditikumar2157.github.io/support-operations-analytics/case-study.html) · [Notebook](ticket_trends.ipynb) · [Open in Colab](https://colab.research.google.com/github/aditikumar2157/support-operations-analytics/blob/main/ticket_trends.ipynb)
 
-## Python demo
+## Original exercise
 
-I used a fictional support desk to show the analysis in a form anyone can run. There are 360 tickets, split across two teams. The demo counts tickets by the month they were opened or resolved, rolls time entries up to one row per ticket, and compares resolution time and satisfaction. The example survey scores partly depend on resolution time by design.
+- **Ticket volume.** From October through March, 200 tickets were created and 165 were resolved. October had the largest gap, with 29 created and 12 resolved.
+- **Open tickets and workload.** My saved notebook shows 16 open tickets and 199 hours across the five highest-effort tickets. I used those outputs to correct the figures in the original slides.
+- **Reopens and satisfaction.** The overall reopen rate was 27.5%, and Critical tickets had the highest rate at 42.3%. The correlation between satisfaction and resolution time was −0.05. I'd review reopened Critical tickets before using speed alone as a measure of support quality.
 
-[Open in Colab](https://colab.research.google.com/github/aditikumar2157/support-operations-analytics/blob/main/ticket_trends.ipynb) · [Notebook](ticket_trends.ipynb) · [CSV results](results/)
+## How to run the notebook
 
-## Run it
+The notebook keeps the same order as my original exercise. It compares monthly counts by project and priority, checks open ticket age, joins employee information to logged hours, and compares reopen rates and satisfaction.
+
+Run it in Colab with the included example dataset, or add `tickets.csv`, `time_entries.csv`, and `employees.csv` and set `USE_EXAMPLE = False`. The slides use the saved results from my original analysis.
+
+For the separate example CSV summaries, run:
 
 ```sh
 python -m pip install -r requirements.txt
 python analyze.py --output results
 ```
 
-The demo measures open ticket age as of April 1, 2025 and calculates reopen rates among resolved tickets. My original exercise used all tickets as the reopen denominator. The original CSVs aren't available here, so the case study uses saved notebook results. One high-effort ticket was marked resolved with a missing resolution date. The open-ticket ages reflect the date when the original notebook ran.
+[Example CSV results](results/). The notebook uses all tickets as the reopen-rate denominator, as in my original exercise. The CSV summaries use resolved tickets for that measure.
