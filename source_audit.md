@@ -1,6 +1,6 @@
 # Original ticket exercise | Evidence and reconciliation
 
-This case study revisits Aditi Kumar’s original *Data Analysis Exercise*. Its figures come from the original presentation and its chart labels. The underlying ticket tables and original Colab were unavailable. The repository’s runnable Python companion generates its own fictional records.
+This case study revisits Aditi Kumar’s original *Data Analysis Exercise*. Its figures come from the original presentation and the saved outputs in the recovered original notebook. The original CSVs are unavailable, so the original notebook could not be rerun. The repository’s runnable Python companion generates its own fictional records.
 
 ## Monthly ticket flow
 
@@ -22,9 +22,9 @@ The net event count does not reconcile by itself to a point-in-time backlog. The
 
 | Original exhibit | What it supports | Follow-up |
 | --- | --- | --- |
-| Slides 7–8, open age | The text and histogram counts support 16, while slide 8’s caption states 6. | Confirm the as-of date, filters and exact open ticket list before quoting an open count. |
-| Slides 11–12, workload | 88.2% of hours were reported as billable. The five highest-effort tickets account for 97 reported hours. | Use billable share to describe the work mix. Review effort by team, role and case complexity. |
-| Slide 14, reopen rates | The exercise reported 27.5% overall and 42.3% for Critical tickets. | Confirm denominators, counts and the reopen follow-up window before comparing teams. |
+| Slides 7–8, open age | The notebook filters to Open and prints 16, matching the histogram and superseding the caption of 6. | Quote 16 for that saved run. The code used the current run date to calculate ages. |
+| Slides 11–12, workload | 88.2% of hours were reported as billable. The recovered notebook reports 42.5, 41.9, 40.3, 37.7 and 36.6 hours, totaling 199.0. This supersedes the slide’s 97-hour list. | Investigate why one of those tickets was marked Resolved with a missing resolution date. |
+| Slide 14, reopen rates | The exercise reported 27.5% overall and 42.3% for Critical tickets. | The notebook denominator is all tickets in the group and the numerator is tickets with a positive reopen count. Confirm a follow-up window before operational comparisons. |
 | Slide 15, satisfaction | Reported Pearson r was −0.05. The highest displayed mean was 3.94 for 20–25 days. | Retrieve response counts and case mix by band. The displayed peak does not support a service-time target. |
 
 ## Reproduce the demo
