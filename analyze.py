@@ -34,12 +34,15 @@ def generate():
         tickets.append((ticket_id, agent_id, project, priority, opened, resolved, reopened, score))
         for _ in range(rng.randint(0, 4)):
             entries.append((len(entries) + 1, ticket_id, rng.randint(10, 85)))
+    # Assign billable status with a separate seed to preserve the original ticket sample.
+    billing = random.Random(SEED + 1)
+    annotated_entries = [(*entry, billing.random() < 0.85) for entry in entries]
     return (
         agents,
         pd.DataFrame(tickets, columns=[
             "ticket_id", "agent_id", "project", "priority", "opened", "resolved", "reopened", "csat"
         ]),
-        pd.DataFrame(entries, columns=["entry_id", "ticket_id", "minutes"]),
+        pd.DataFrame(annotated_entries, columns=["entry_id", "ticket_id", "minutes", "billable"]),
     )
 
 
@@ -97,6 +100,32 @@ def analyze(agents, tickets, entries):
     summaries["highest_effort"] = detail.sort_values(
         ["minutes", "ticket_id"], ascending=[False, True]
     ).head(10)[["ticket_id", "team", "project", "priority", "closed", "minutes"]]
+    opened_month = detail.opened.dt.to_period("M")
+    closed_month = detail.resolved.dt.to_period("M")
+    months = pd.period_range(opened_month.min(), AS_OF.to_period("M"), freq="M")
+    flow = pd.DataFrame({
+        "created": opened_month.value_counts().reindex(months, fill_value=0),
+        "resolved": closed_month.value_counts().reindex(months, fill_value=0),
+    })
+    flow["net_change"] = flow.created - flow.resolved
+    flow["open_at_period_end"] = flow.net_change.cumsum()
+    flow["partial_month"] = flow.index == AS_OF.to_period("M")
+    if (flow.open_at_period_end < 0).any() or flow.open_at_period_end.iloc[-1] != (~closed).sum():
+        raise ValueError("Monthly flow does not reconcile to the snapshot backlog")
+    summaries["monthly_flow"] = flow.rename_axis("month").reset_index()
+
+    logged = entries.merge(detail[["ticket_id", "team"]], on="ticket_id", validate="many_to_one")
+    logged["billable_minutes"] = logged.minutes.where(logged.billable, 0)
+    billing = logged.groupby("team", as_index=False)[["minutes", "billable_minutes"]].sum()
+    billing["billable_pct"] = 100 * billing.billable_minutes / billing.minutes
+    summaries["billable_effort"] = billing
+
+    duration_band = pd.cut(survey.resolution_hours, [0, 24, 72, 120, float("inf")], right=False)
+    summaries["csat_by_resolution"] = survey.groupby(duration_band, observed=True).csat.agg(
+        responses="count", mean_csat="mean"
+    ).rename_axis("resolution_hours").reset_index()
+    if summaries["csat_by_resolution"].responses.sum() != len(survey):
+        raise ValueError("Satisfaction response counts do not reconcile")
     return summaries
 
 
@@ -105,9 +134,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("results"))
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    for name, frame in analyze(*generate()).items():
+    summaries = analyze(*generate())
+    for name, frame in summaries.items():
         frame.to_csv(args.output / f"{name}.csv", index=False, float_format="%.4f")
-    print(f"Validated and wrote five summaries to {args.output}")
+    print(f"Validated and wrote {len(summaries)} summaries to {args.output}")
 
 
 if __name__ == "__main__":
