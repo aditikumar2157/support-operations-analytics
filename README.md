@@ -11,6 +11,14 @@ In the simulated snapshot, Platform had a longer median resolution time and Cust
 
 Resolution hours and satisfaction had a Pearson correlation of −0.72 across 243 paired responses. The generator explicitly makes satisfaction depend in part on resolution time, so this result illustrates the calculation. All rows and findings are fictional and separate from WebMD work.
 
+## Ticket trends and workload
+
+[Open the rebuilt notebook in Colab](https://colab.research.google.com/github/aditikumar2157/support-operations-analytics/blob/main/ticket_trends.ipynb) or [view it on GitHub](ticket_trends.ipynb).
+
+The notebook revisits the monthly ticket flow, effort mix, and satisfaction sections of the original BI exercise. Over the three complete months in the demo, open tickets increased from 19 at the end of January to 51 at the end of March. The April snapshot is a partial month.
+
+The original slide deck reports conflicting open-ticket totals and does not show enough source detail to reconcile them. The published outputs are independently generated synthetic examples.
+
 ## Run the analysis
 
 With Python 3.11+ and from the repository root:
