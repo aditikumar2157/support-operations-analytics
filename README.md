@@ -1,47 +1,20 @@
-# Support operations analytics
+# Support ticket analysis
 
-A ticket operations case study by Aditi Kumar with a separate Python and pandas companion. The case study revisits the original exercise’s charts on ticket flow, workload, reopens, and customer satisfaction. The runnable companion uses a fully synthetic support desk.
+I looked at ticket volume, logged hours, reopen rates and satisfaction for a BI exercise. I went back through the original notebook and corrected two figures from my slides. Its saved output shows **16 open tickets** and **199 logged hours across the five highest-effort tickets**.
 
-**Original ticket exercise** · [Full chart-led presentation](case-study.html) · [Source audit and reported results](source_audit.md)
+[Slides](https://aditikumar2157.github.io/support-operations-analytics/case-study.html) · [Original results and notes](source_audit.md)
 
-## Reproducible Python companion
+## Python demo
 
-The demo combines agent, ticket and time-entry tables to measure workload, resolution, backlog and customer satisfaction.
+I used a fictional support desk to show the analysis in a form anyone can run. There are 360 tickets, split across two teams. The demo counts tickets by the month they were opened or resolved, rolls time entries up to one row per ticket, and compares resolution time and satisfaction. The example survey scores partly depend on resolution time by design.
 
-| Team | Tickets | Open | Median resolution | Median open age | Reopen rate |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Customer Support | 187 | 25 | 62 hours | 39 days | 15.43% |
-| Platform | 173 | 26 | 81 hours | 22.5 days | 12.24% |
+[Open in Colab](https://colab.research.google.com/github/aditikumar2157/support-operations-analytics/blob/main/ticket_trends.ipynb) · [Notebook](ticket_trends.ipynb) · [CSV results](results/)
 
-In the simulated snapshot, Platform had a longer median resolution time and Customer Support had an older open backlog. Reviewing the oldest open tickets and the highest-effort cases illustrates how to turn those metrics into an operational follow-up.
-
-Resolution hours and satisfaction had a Pearson correlation of −0.72 across 243 paired responses. The generator explicitly makes satisfaction depend in part on resolution time, so this result illustrates the calculation. All rows and findings are fictional and separate from WebMD work.
-
-## Ticket trends and workload
-
-[Open the rebuilt notebook in Colab](https://colab.research.google.com/github/aditikumar2157/support-operations-analytics/blob/main/ticket_trends.ipynb) or [view it on GitHub](ticket_trends.ipynb).
-
-The notebook revisits the monthly ticket flow, effort mix, and satisfaction sections of the original BI exercise. Over the three complete months in the demo, open tickets increased from 19 at the end of January to 51 at the end of March. The April snapshot is a partial month.
-
-The recovered original notebook reports 16 open tickets and 199 logged hours for its five highest-effort tickets. These saved outputs supersede conflicting figures in the original slides. The original source CSVs are unavailable. The reproducible outputs below come from the separate synthetic companion.
-
-## Run the analysis
-
-With Python 3.11+ and from the repository root:
+## Run it
 
 ```sh
 python -m pip install -r requirements.txt
 python analyze.py --output results
 ```
 
-The generator uses seed 42 and a fixed April 1, 2025 snapshot. The script checks key uniqueness, unmatched tickets or agents, timestamp consistency, row counts and the reconciliation of total logged minutes. It sums effort at ticket level before joining to prevent time entries from inflating ticket counts.
-
-## Metric definitions
-
-- **Resolution time** is elapsed hours from opening to resolution for resolved tickets.
-- **Open age** is elapsed days from opening to the snapshot for tickets still open.
-- **Reopen rate** is reopened resolved tickets divided by all resolved tickets in the group.
-- **Effort** sums logged minutes, with zero minutes where no entries exist.
-- **CSAT** means customer satisfaction score. The mean uses answered surveys and the correlation uses resolved tickets with both measures.
-
-[Python workflow](analyze.py) · [Result tables](results/) · [Full presentation](case-study.html)
+The demo measures open ticket age as of April 1, 2025 and calculates reopen rates among resolved tickets. My original exercise used all tickets as the reopen denominator. The original CSVs aren't available here, so the case study uses saved notebook results.
